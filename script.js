@@ -216,17 +216,18 @@ document.addEventListener('DOMContentLoaded', () => {
     if (email) t += '\nEmail: ' + email;
     if (prog) t += '\nProgramme: ' + prog;
     if (msg) t += '\nMessage: ' + msg;
+    if (formEl.dataset.language) t += '\nLanguage: ' + formEl.dataset.language;
     return 'https://wa.me/' + ADMISSIONS_WA + '?text=' + encodeURIComponent(t);
   }
   function sendLead(formEl, btn, successText, onDone) {
     const url = leadWhatsAppURL(formEl);
     const original = btn.innerHTML;
-    btn.innerHTML = 'Opening WhatsApp…';
+    btn.innerHTML = formEl.dataset.sending || 'Opening WhatsApp…';
     btn.disabled = true;
     const win = window.open(url, '_blank');
     if (!win) { window.location.href = url; }
     setTimeout(() => {
-      btn.innerHTML = successText;
+      btn.innerHTML = formEl.dataset.sent || successText;
       btn.style.background = '#10b981';
       formEl.reset();
       setTimeout(() => { btn.innerHTML = original; btn.style.background = ''; btn.disabled = false; if (onDone) onDone(); }, 2500);
@@ -266,10 +267,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Auto-show popup after 12 seconds (only once per session)
   if (modal && !sessionStorage.getItem('popupShown')) {
-    setTimeout(() => {
+    const tryPopup = () => {
+      if (document.querySelector('.film-box.playing')) { setTimeout(tryPopup, 4000); return; } // not over the film
       openModal();
       sessionStorage.setItem('popupShown', 'true');
-    }, 12000);
+    };
+    setTimeout(tryPopup, 12000);
   }
 
   closeBtn?.addEventListener('click', closeModal);
@@ -395,3 +398,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   render(); start();
 })();
+
+/* ===== CAMPUS FILM ===== */
+document.querySelectorAll('.film-box').forEach(function(box){
+  const v = box.querySelector('video'), b = box.querySelector('.film-play');
+  v.controls = false; // the round button starts it; the normal controls appear once it plays
+  b.addEventListener('click', function(){ v.controls = true; v.play(); v.focus(); });
+  v.addEventListener('play', function(){ box.classList.add('playing'); });
+  v.addEventListener('ended', function(){ box.classList.remove('playing'); v.controls = false; v.load(); });
+});

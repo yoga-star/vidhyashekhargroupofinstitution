@@ -594,3 +594,22 @@ body{padding-top:34px}
 @media(max-width:1024px){.place-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.place-grid{grid-template-columns:1fr}}
 @media(max-width:640px){.fee-card th{font-size:11px;padding:8px 6px}.fee-card td{font-size:13px;padding:10px 6px}}
+
+/* Campus film */
+.film-box{position:relative;max-width:1080px;margin:0 auto;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-xl);background:var(--primary-dark)}
+.film-box video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.film-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;border:0;background:#fff;color:var(--primary);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 34px rgba(3,44,89,.4);transition:transform .25s}
+.film-play:hover{transform:translate(-50%,-50%) scale(1.07)}
+.film-play svg{margin-left:4px}
+.film-play:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.film-box.playing .film-play{display:none}
+@media(max-width:640px){.film-play{width:64px;height:64px}.film-play svg{width:26px;height:26px}}
+.accred-row{gap:26px}
+
+
+/* Language links in the top bar of every page */
+.topbar-lang{display:flex;gap:14px;font-size:13.5px;font-weight:600}.topbar-lang a{color:#fff}.topbar-lang a:hover{color:var(--accent)}
+@media(max-width:640px){.topbar-right{width:100%;justify-content:space-between;gap:8px}.topbar-lang{gap:12px;font-size:13px}}
+
+/* The header takes its place at once; only its padding and shadow animate */
+.navbar{transition-property:padding,background-color,border-color,box-shadow}
