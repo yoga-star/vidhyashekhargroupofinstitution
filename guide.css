@@ -70,3 +70,4 @@ html:not([lang=en]) .guide-hero h1,html:not([lang=en]) .modal h3{font-family:inh
 .guide-btns .btn{flex:1 1 100%;text-align:center;justify-content:center}}
 
 .nb{white-space:nowrap}
+.guide-help .guide-who{margin-top:4px}

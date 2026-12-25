@@ -619,3 +619,7 @@ body{padding-top:34px}
 .seat-box li{background:#fff;border:1px solid var(--gray-200);border-radius:8px;padding:9px 10px;font-size:13px;color:var(--gray-600);display:flex;justify-content:space-between;align-items:baseline;margin:0}
 .seat-box b{font-size:16px;color:var(--primary)}
 @media(max-width:400px){.seat-box ul{grid-template-columns:repeat(2,1fr)}}
+
+/* Long email stays inside its card */
+.ci-card>div:last-child{min-width:0}
+.ci-card a{overflow-wrap:anywhere}
