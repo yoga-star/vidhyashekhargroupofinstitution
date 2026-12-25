@@ -607,9 +607,15 @@ body{padding-top:34px}
 .accred-row{gap:26px}
 
 
-/* Language links in the top bar of every page */
-.topbar-lang{display:flex;gap:14px;font-size:13.5px;font-weight:600}.topbar-lang a{color:#fff}.topbar-lang a:hover{color:var(--accent)}
-@media(max-width:640px){.topbar-right{width:100%;justify-content:space-between;gap:8px}.topbar-lang{gap:12px;font-size:13px}}
 
 /* The header takes its place at once; only its padding and shadow animate */
 .navbar{transition-property:padding,background-color,border-color,box-shadow}
+
+/* Seats per course */
+.cet.seats{background:rgba(3,44,89,.08)}
+.seat-box{margin-top:20px;padding:16px;background:rgba(3,44,89,.04);border-radius:10px}
+.seat-box p{font-size:13px;font-weight:600;color:var(--gray-900);margin-bottom:10px}
+.seat-box ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seat-box li{background:#fff;border:1px solid var(--gray-200);border-radius:8px;padding:9px 10px;font-size:13px;color:var(--gray-600);display:flex;justify-content:space-between;align-items:baseline;margin:0}
+.seat-box b{font-size:16px;color:var(--primary)}
+@media(max-width:400px){.seat-box ul{grid-template-columns:repeat(2,1fr)}}

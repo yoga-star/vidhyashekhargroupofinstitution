@@ -1,8 +1,8 @@
 /* Admission guide: each language is its own page. Changing language keeps the reader at the same section. */
 (function () {
   const bar = document.getElementById('langBar'), root = document.documentElement;
-  // links shared earlier used #kn, #ta, #te
-  const old = { '#kn': 'admission-guide-kannada.html', '#ta': 'admission-guide-tamil.html', '#te': 'admission-guide-telugu.html' }[location.hash];
+  // links shared earlier used #kn, #te
+  const old = { '#kn': 'admission-guide-kannada.html', '#hi': 'admission-guide-hindi.html', '#ml': 'admission-guide-malayalam.html', '#te': 'admission-guide-telugu.html' }[location.hash];
   if (old) { location.replace(old); return; }
   if (!bar) return;
   const parts = () => [...document.querySelectorAll('[data-part]')];
