@@ -569,3 +569,28 @@ body{padding-top:34px}
 .brochure-link:hover img{transform:scale(1.03)}
 .brochure-link:active{transform:translateY(-1px)}
 @media(prefers-reduced-motion:reduce){.brochure-link:hover,.brochure-link:hover img{transform:none}}
+
+/* ===== 2027-28 corrections ===== */
+.accred-row{gap:30px}
+.accred-item{min-width:104px}
+@media(max-width:640px){.accred-row{gap:18px}.accred-item{min-width:78px}}
+.accred-mono{font-family:var(--font-display);font-weight:800;font-size:17px;letter-spacing:.5px;color:var(--primary)}
+@media(max-width:640px){.accred-mono{font-size:13px}}
+.call-float{display:none}
+@media(max-width:768px){.call-float{display:flex;position:fixed;bottom:92px;right:24px;width:56px;height:56px;border-radius:50%;background:var(--primary);align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(3,44,89,.35);z-index:999}}
+.hero-lines{font-size:clamp(.95rem,1.6vw,1.1rem);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.9);margin:0 auto 14px}
+.hero-lines span{color:var(--accent);margin:0 .2em}
+@media(max-width:640px){.hero-lines{font-size:.82rem;letter-spacing:.1em}}
+.col-photo{margin:-32px -28px 22px;height:170px;overflow:hidden;border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+.col-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.col-card:hover .col-photo img{transform:scale(1.04)}
+.col-card{overflow:hidden}
+.col-courses{display:block;font-size:13px;font-weight:600;color:var(--primary);margin:10px 0 12px}
+.cet{display:inline-block;font-size:12px;font-weight:700;color:var(--primary);background:rgba(245,158,11,.16);border-radius:6px;padding:3px 9px;margin-top:6px}
+.place-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.place-item{border-top:3px solid var(--accent);padding-top:18px}
+.place-item h3{font-size:17px;font-weight:700;color:var(--gray-900);margin-bottom:8px}
+.place-item p{font-size:14px;color:var(--gray-500);line-height:1.7}
+@media(max-width:1024px){.place-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.place-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.fee-card th{font-size:11px;padding:8px 6px}.fee-card td{font-size:13px;padding:10px 6px}}
